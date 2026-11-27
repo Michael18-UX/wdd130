@@ -252,3 +252,211 @@ footer p {
         text-align: center;
     }
 }
+
+/* =====================================
+   HEADER AND NAVIGATION
+===================================== */
+
+header {
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 20px;
+
+    background-color: var(--primary-color);
+
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+header img {
+    width: 100px;
+    height: auto;
+    display: block;
+}
+
+header nav {
+    justify-self: end;
+    padding: 10px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--heading-color);
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--secondary-color);
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+main {
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto;
+}
+
+section {
+    margin: 25px 0;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+h1,
+h2 {
+    font-family: var(--heading-font);
+    color: var(--primary-color);
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+p {
+    margin: 10px 0;
+    padding: 5px;
+}
+
+/* =====================================
+   HISTORY SECTION
+===================================== */
+
+.history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.history-grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =====================================
+   ADVENTURES SECTION
+===================================== */
+
+.adventures-gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.adventures-gallery figure {
+    margin: 0;
+    text-align: center;
+}
+
+.adventures-gallery img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    display: block;
+}
+
+.adventures-gallery figcaption {
+    padding: 8px 0;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 20px;
+
+    background-color: var(--primary-color);
+    color: var(--heading-color);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer p {
+    margin: 0;
+}
+
+.socialmedia {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-left: auto;
+}
+
+.socialmedia a {
+    display: block;
+}
+
+.socialmedia img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    display: block;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 10px;
+    }
+
+    header nav {
+        justify-self: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .history-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .adventures-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .socialmedia {
+        margin-left: 0;
+        justify-content: center;
+    }
+}
