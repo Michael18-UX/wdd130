@@ -1,0 +1,73 @@
+CSE 111 Proposal for a Student Chosen Program
+
+1. What is the title of your program?
+
+Tally: Monthly Expense and Budget Tracker
+
+2. What real-world problem will your program address or help to solve?
+
+It is easy to lose track of small purchases and discover too late that a
+monthly spending limit has been exceeded. Tally will let a person record an
+expense with its date, category, amount, and optional description. It will
+save the records in a CSV file, group expenses by month and category, compare
+spending with user-defined category budgets, and show which budgets have been
+exceeded. Keeping the data in local files makes the program useful without an
+online account or paid service.
+
+3. What will you learn from developing this program?
+
+I will practice breaking a larger program into reusable functions, validating
+user input, working with dates and decimal money values, reading and writing
+CSV files, and organizing records with lists and dictionaries. I will also
+learn how to test calculation and data-handling functions separately from the
+parts of the program that ask questions or print results.
+
+4. What Python modules will your program use?
+
+The program will use csv for reading and writing expense and budget files,
+datetime for validating and grouping dates, decimal for accurate money
+calculations, and pathlib for file paths. The test file will use unittest and
+tempfile from Python's standard library.
+
+5. List the names of functions you will need.
+
+parse_date
+parse_money
+normalize_category
+create_transaction
+load_transactions
+save_transactions
+normalize_bud
+
+gets
+load_budgets
+save_budgets
+update_budget
+_validated_month
+transactions_for_month
+spending_by_category
+total_spending
+monthly_report
+format_money
+prompt_for_transaction
+prompt_for_month
+print_monthly_report
+main
+
+Most of these functions will receive data through parameters and return
+results. The prompt and print functions will handle the interactive console.
+
+6. List the names of the test functions you will write.
+
+test_parse_money_accepts_currency_and_commas
+test_parse_money_rejects_nonpositive_amount
+test_parse_money_rejects_more_than_two_decimal_places
+test_create_transaction_normalizes_category
+test_total_spending_adds_expenses
+test_spending_by_category_groups_expenses
+test_transactions_for_month_filters_by_year_and_month
+test_update_budget_returns_updated_copy
+test_monthly_report_compares_spending_with_budgets
+test_transaction_csv_round_trip
+test_budget_csv_round_trip
+test_load_transactions_returns_empty_when_file_is_missing
