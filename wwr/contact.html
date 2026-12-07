@@ -5,112 +5,139 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-      content="Contact White Water Rafting Adventures in Lagos, Nigeria. Send us questions about our rafting services, make a reservation inquiry, or share website suggestions. We are here to serve you.">
+      content="Contact White Water Rafting Adventures in Lagos, Nigeria. Ask about trips, reservations, or share website suggestions with our team.">
     <meta name="author" content="Omoniyi Oluwabusayo">
     <title>Contact Us | White Water Rafting Adventures</title>
+
     <link rel="stylesheet" href="styles/rafting.css">
 </head>
 
 <body>
     <header>
-        <img src="images/logo.jpg" alt="White Water Rafting Company Logo">
+        <img src="images/logo.svg" alt="White Water Rafting Company Logo">
+
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="trips.html">Trips</a></li>
-                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="contact.html" class="active">Contact Us</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
+        <h1>White Water Rafting Adventures</h1>
+
         <section class="contact-info">
-            <h2>Contact Us</h2>
-            <p><strong>Address:</strong> Lagos, Nigeria</p>
-            <p><strong>Phone:</strong> +234 9077020656</p>
-            <p><strong>Email:</strong> brightlightmediahub@gmail.com</p>
-            <div class="map-container">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.123456789!2d3.3792!3d6.5244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMzAnMjcuOSMyMyAwMsKwNDAnMTMuOS1F!5e0!3m2!1sen!2sng!4v1234567890"
-                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                  title="Embedded Google Map of our Lagos office">
-                </iframe>
-            </div>
+            <p>Lagos, Nigeria</p>
+            <p>Phone: <a href="tel:+2349077020656">+234 9077020656</a></p>
+            <p>Email: <a
+                  href="mailto:brightlightmediahub@gmail.com">brightlightmediahub@gmail.com</a></p>
         </section>
 
-        <section class="contact-form">
-            <h2>Send Us a Message</h2>
-            <form action="#" method="post">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required>
+        <section class="contact-grid">
+            <div class="map-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253682.62283124574!2d3.119149390925842!3d6.548055099352888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68280c1%3A0xdc9e87a367c3d9cb!2sLagos%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus"
+                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  title="Map showing Lagos, Nigeria">
+                </iframe>
+            </div>
+
+            <form class="contact-form" action="#" method="post">
+                <div class="form-item">
+                    <label for="username">Name</label>
+                    <input type="text" id="username" name="username" required>
                 </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+
+                <div class="form-item">
+                    <label for="useremail">Email</label>
+                    <input type="email" id="useremail" name="useremail" required>
                 </div>
-                <div class="form-group">
-                    <label>Message Purpose</label>
-                    <div class="radio-group">
-                        <label>
-                            <input type="radio" name="purpose" value="general"> General Inquiry
-                        </label>
-                        <label>
-                            <input type="radio" name="purpose" value="reservation"> Reservation
-                            Question
-                        </label>
-                        <label>
-                            <input type="radio" name="purpose" value="suggestion"> Website
-                            Suggestion
-                        </label>
+
+                <fieldset class="form-item purpose-group">
+                    <legend>Message Purpose</legend>
+
+                    <div class="radio-option">
+                        <input type="radio" id="purpose-general" name="purpose" value="general"
+                          required>
+                        <label for="purpose-general">General Inquiry</label>
                     </div>
-                </div>
-                <div class="form-group">
+
+                    <div class="radio-option">
+                        <input type="radio" id="purpose-reservation" name="purpose"
+                          value="reservation">
+                        <label for="purpose-reservation">Reservation Question</label>
+                    </div>
+
+                    <div class="radio-option">
+                        <input type="radio" id="purpose-suggestion" name="purpose"
+                          value="suggestion">
+                        <label for="purpose-suggestion">Website Suggestion</label>
+                    </div>
+                </fieldset>
+
+                <div class="form-item">
                     <label for="message">Message</label>
                     <textarea id="message" name="message" rows="5" required></textarea>
                 </div>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="newsletter" name="newsletter">
-                    <label for="newsletter">Please subscribe me to the monthly newsletter</label>
+
+                <div class="checkbox-item">
+                    <input type="checkbox" id="subscribe" name="subscribe">
+                    <label for="subscribe">Please subscribe me to the monthly newsletter</label>
                 </div>
-                <button type="submit" class="btn-submit">Get in Touch!</button>
+
+                <button type="submit" class="submit-btn">Get in Touch</button>
             </form>
         </section>
 
         <section class="employee-profiles">
             <h2>We Are Here to Serve You</h2>
+
             <div class="employee-grid">
-                <div class="employee-card">
-                    <img src="images/employee1.jpg" alt="Employee Profile">
-                    <h3>John Adebayo</h3>
-                    <p>Operations Manager</p>
-                </div>
-                <div class="employee-card">
-                    <img src="images/employee2.jpg" alt="Employee Profile">
-                    <h3>Sarah Okafor</h3>
-                    <p>Lead Rafting Guide</p>
-                </div>
-                <div class="employee-card">
-                    <img src="images/employee3.jpg" alt="Employee Profile">
-                    <h3>Michael Chukwu</h3>
-                    <p>Customer Service Representative</p>
-                </div>
+                <figure>
+                    <img src="images/employee1.jpg"
+                      alt="Portrait of Adaeze Okafor, Lead River Guide">
+                    <figcaption>
+                        <span>Adaeze Okafor</span>
+                        Lead River Guide
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/employee2.jpg"
+                      alt="Portrait of Chinedu Balogun, Reservations Manager">
+                    <figcaption>
+                        <span>Chinedu Balogun</span>
+                        Reservations Manager
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/employee3.jpg"
+                      alt="Portrait of Tolu Adebayo, Safety Coordinator">
+                    <figcaption>
+                        <span>Tolu Adebayo</span>
+                        Safety Coordinator
+                    </figcaption>
+                </figure>
             </div>
         </section>
     </main>
 
     <footer>
         <p>&copy; 2026 White Water Rafting Adventures</p>
+
         <nav class="socialmedia">
             <a href="https://facebook.com">
-                <img src="images/facebook.jpg" alt="Facebook">
+                <img src="images/facebook.svg" alt="Facebook">
             </a>
             <a href="https://instagram.com">
-                <img src="images/instagram.jpg" alt="Instagram">
+                <img src="images/instagram.svg" alt="Instagram">
             </a>
             <a href="https://youtube.com">
-                <img src="images/youtube.jpg" alt="Youtube">
+                <img src="images/youtube.svg" alt="YouTube">
             </a>
         </nav>
     </footer>
