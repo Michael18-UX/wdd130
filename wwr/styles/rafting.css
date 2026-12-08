@@ -1,14 +1,14 @@
 /* =====================================
    1. CSS VARIABLES
 ===================================== */
-
 :root {
     --primary-color: #1b4965;
+    --primary-dark: #163b52;
     --secondary-color: #e9c46a;
     --heading-color: #ffffff;
     --text-color: #222222;
     --background-color: #f4f4f4;
-
+    --border-color: #8a8a8a;
     --heading-font: Arial, sans-serif;
     --body-font: Arial, sans-serif;
 }
@@ -16,7 +16,6 @@
 /* =====================================
    2. CSS RESET
 ===================================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -26,7 +25,6 @@
 /* =====================================
    3. BODY STYLING
 ===================================== */
-
 body {
     font-family: var(--body-font);
     color: var(--text-color);
@@ -37,15 +35,12 @@ body {
 /* =====================================
    4. HEADER
 ===================================== */
-
 header {
     width: 100%;
     max-width: 840px;
     margin: 0 auto;
     padding: 20px;
-
     background-color: var(--primary-color);
-
     display: grid;
     grid-template-columns: 120px 1fr;
     align-items: center;
@@ -61,7 +56,6 @@ header img {
 /* =====================================
    5. NAVIGATION
 ===================================== */
-
 nav {
     padding: 10px;
 }
@@ -72,7 +66,6 @@ nav ul {
     align-items: center;
     flex-wrap: wrap;
     gap: 25px;
-
     list-style: none;
 }
 
@@ -83,28 +76,39 @@ nav a {
 }
 
 nav a:hover,
+nav a:focus,
 nav a.active {
     color: var(--secondary-color);
+}
+
+nav a.active {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 /* =====================================
    6. MAIN CONTENT
 ===================================== */
-
 main {
     width: 100%;
     max-width: 840px;
     margin: 0 auto;
+    padding: 0 10px;
 }
 
 h1,
-h2 {
+h2,
+h3 {
     font-family: var(--heading-font);
     color: var(--primary-color);
 }
 
 h2 {
     margin-bottom: 15px;
+}
+
+h3 {
+    margin: 10px 0 5px;
 }
 
 p {
@@ -118,13 +122,26 @@ section {
     background-color: #ffffff;
 }
 
-/* =====================================
-   7. HERO SECTION (About page)
-===================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 2px;
+}
 
+img {
+    max-width: 100%;
+}
+
+/* =====================================
+   7. HERO SECTION (Home page)
+===================================== */
 .hero {
     position: relative;
-    margin-top: 20px;
+    margin: 20px 0 0;
+    padding: 0;
+    background-color: transparent;
 }
 
 .hero > img {
@@ -139,92 +156,258 @@ section {
     left: 0;
     width: 100%;
     padding: 15px;
-
     text-align: center;
     color: var(--heading-color);
-    background-color: rgba(27, 73, 101, 0.85);
-
+    background-color: rgba(22, 59, 82, 0.92);
     font-size: 2rem;
     z-index: 2;
 }
 
-.hero article {
+.btn-hero {
     position: absolute;
-    top: 23%;
-    left: 2%;
-    width: 96%;
-    padding: 20px;
-
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+    z-index: 2;
+    padding: 12px 24px;
     background-color: var(--secondary-color);
     color: var(--text-color);
-
-    z-index: 2;
-    overflow: auto;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 4px;
+    white-space: nowrap;
 }
 
-.hero article img {
-    float: right;
-    width: 20%;
-    margin: 0 0 10px 15px;
-
-    border: 3px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-}
-
-.hero article p {
-    padding: 5px;
+.btn-hero:hover {
+    background-color: #ffffff;
 }
 
 /* =====================================
-   8. HISTORY SECTION
+   8. BUTTONS (shared)
 ===================================== */
-
-.history-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    align-items: center;
+.btn-cta,
+.btn-cta-trip,
+.btn-contact-trip,
+.btn-subscribe,
+.submit-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
 }
 
-.history-grid img {
+.btn-cta,
+.btn-contact-trip {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.btn-cta:hover,
+.btn-contact-trip:hover {
+    background-color: #ffffff;
+}
+
+.btn-subscribe,
+.submit-btn,
+.btn-cta-trip {
+    background-color: var(--primary-color);
+    color: var(--heading-color);
+}
+
+.btn-subscribe:hover,
+.submit-btn:hover,
+.btn-cta-trip:hover {
+    background-color: var(--primary-dark);
+}
+
+/* =====================================
+   9. NEWSLETTER
+===================================== */
+.newsletter {
+    text-align: left;
+}
+
+.newsletter-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.form-item {
+    display: grid;
+    gap: 6px;
+}
+
+.form-item label,
+.form-item legend {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.newsletter-form input[type="text"],
+.newsletter-form input[type="email"],
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
     width: 100%;
-    height: auto;
-    display: block;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font: inherit;
+    background-color: #ffffff;
+}
+
+.btn-subscribe {
+    justify-self: start;
 }
 
 /* =====================================
-   9. ADVENTURES SECTION
+   10. CALL TO ACTION BLOCKS
 ===================================== */
-
-.adventures-gallery {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.adventures-gallery figure {
-    margin: 0;
+.cta,
+.trip-cta {
+    background-color: var(--primary-color);
+    color: var(--heading-color);
     text-align: center;
 }
 
-.adventures-gallery img {
-    width: 100%;
-    height: 120px;
-    object-fit: cover;
-    display: block;
+.cta h2,
+.trip-cta h2 {
+    color: var(--heading-color);
 }
 
-.adventures-gallery figcaption {
-    padding: 8px 0;
-    font-weight: bold;
-    font-size: 0.85rem;
+.cta p,
+.trip-cta p {
+    max-width: 640px;
+    margin: 10px auto 20px;
 }
 
 /* =====================================
-   10. CONTACT PAGE
+   11. OFFERINGS GRID (Home page)
 ===================================== */
+.offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    background-color: transparent;
+    padding: 0;
+}
 
+.offering-item {
+    background-color: #ffffff;
+    padding: 15px;
+}
+
+.offering-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* =====================================
+   12. TRIPS PAGE
+===================================== */
+.trip-hero {
+    background-color: var(--primary-color);
+    color: var(--heading-color);
+    text-align: center;
+}
+
+.trip-hero h1 {
+    color: var(--heading-color);
+}
+
+.trip-hero p {
+    max-width: 640px;
+    margin: 10px auto 20px;
+}
+
+.trip-descriptions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    background-color: transparent;
+    padding: 0;
+}
+
+.trip-card {
+    background-color: #ffffff;
+    padding: 15px;
+}
+
+.trip-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.trip-duration,
+.trip-price {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.trip-features {
+    margin: 10px 0 0 20px;
+}
+
+.trip-table {
+    overflow-x: auto;
+}
+
+.trip-table h2 {
+    margin-bottom: 10px;
+}
+
+.trip-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.trip-table caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+.trip-table th,
+.trip-table td {
+    padding: 10px;
+    border-bottom: 1px solid #cccccc;
+    vertical-align: top;
+}
+
+.trip-table th {
+    background-color: var(--primary-color);
+    color: var(--heading-color);
+}
+
+.trip-table tbody tr:nth-child(even) {
+    background-color: #f0f4f7;
+}
+
+/* =====================================
+   13. ABOUT PAGE
+===================================== */
+.about-text {
+    background-color: #ffffff;
+}
+
+/* =====================================
+   14. CONTACT PAGE
+===================================== */
 main > h1 {
     text-align: center;
     margin: 25px 0 10px;
@@ -241,7 +424,7 @@ main > h1 {
 
 .contact-info a {
     color: var(--primary-color);
-    text-decoration: none;
+    font-weight: bold;
 }
 
 .contact-info a:hover {
@@ -253,55 +436,42 @@ main > h1 {
     grid-template-columns: 1fr 1fr;
     gap: 25px;
     align-items: start;
+    background-color: transparent;
+    padding: 0;
 }
 
 .map-container {
     min-width: 0;
+    background-color: #ffffff;
+    padding: 10px;
 }
 
-.map-container iframe {
-    width: 100%;
-    height: 100%;
-    min-height: 380px;
-    border: 0;
+.map-container a {
     display: block;
+}
+
+.map-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.map-container p {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
 }
 
 .contact-form {
     display: grid;
     gap: 12px;
     min-width: 0;
-}
-
-.form-item {
-    display: grid;
-    gap: 6px;
-}
-
-.form-item label,
-.form-item legend {
-    font-weight: bold;
-    color: var(--primary-color);
-}
-
-.contact-form input[type="text"],
-.contact-form input[type="email"],
-.contact-form textarea {
-    width: 100%;
-    max-width: 100%;
-    padding: 10px;
-    border: 1px solid #cccccc;
-    border-radius: 4px;
-    font: inherit;
-}
-
-.contact-form textarea {
-    resize: vertical;
-    min-height: 120px;
+    background-color: #ffffff;
+    padding: 20px;
 }
 
 .purpose-group {
-    border: 1px solid #cccccc;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     padding: 10px 12px;
 }
@@ -322,6 +492,11 @@ main > h1 {
     color: var(--text-color);
 }
 
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
 .checkbox-item {
     display: flex;
     align-items: flex-start;
@@ -338,22 +513,10 @@ main > h1 {
 }
 
 .submit-btn {
-    background-color: var(--primary-color);
-    color: var(--heading-color);
-    border: none;
-    padding: 12px 20px;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 4px;
-    cursor: pointer;
     justify-self: start;
 }
 
-.submit-btn:hover {
-    background-color: #163b52;
-}
-
-.employee-profiles h2 {
+.employee-profiles {
     text-align: center;
 }
 
@@ -393,18 +556,15 @@ main > h1 {
 }
 
 /* =====================================
-   11. FOOTER
+   15. FOOTER
 ===================================== */
-
 footer {
     width: 100%;
     max-width: 840px;
     margin: 0 auto;
     padding: 20px;
-
     background-color: var(--primary-color);
     color: var(--heading-color);
-
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -413,18 +573,19 @@ footer {
 
 footer p {
     margin: 0;
+    color: var(--heading-color);
 }
 
 /* =====================================
-   12. SOCIAL MEDIA LINKS
+   16. SOCIAL MEDIA LINKS
 ===================================== */
-
 .socialmedia {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 15px;
     margin-left: auto;
+    padding: 0;
 }
 
 .socialmedia a {
@@ -436,14 +597,20 @@ footer p {
     height: 35px;
     object-fit: contain;
     display: block;
+    border-radius: 50%;
+    background-color: #ffffff;
 }
 
 /* =====================================
-   13. RESPONSIVE DESIGN
+   17. RESPONSIVE DESIGN
 ===================================== */
+@media screen and (max-width: 840px) {
+    .trip-descriptions {
+        grid-template-columns: 1fr 1fr;
+    }
+}
 
 @media screen and (max-width: 600px) {
-
     header {
         grid-template-columns: 1fr;
         justify-items: center;
@@ -464,30 +631,15 @@ footer p {
         padding: 8px;
     }
 
-    .hero article {
-        top: 25%;
-        padding: 8px;
-        font-size: 0.75rem;
+    .btn-hero {
+        font-size: 0.9rem;
+        padding: 8px 14px;
     }
 
-    .hero article img {
-        width: 25%;
-    }
-
-    .history-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .adventures-gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
+    .offerings-grid,
+    .trip-descriptions,
     .contact-grid {
         grid-template-columns: 1fr;
-    }
-
-    .map-container iframe {
-        min-height: 280px;
     }
 
     .employee-grid {
