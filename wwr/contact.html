@@ -8,115 +8,102 @@
       content="Contact White Water Rafting Adventures in Lagos, Nigeria. Ask about trips, reservations, or share website suggestions with our team.">
     <meta name="author" content="Omoniyi Oluwabusayo">
     <title>Contact Us | White Water Rafting Adventures</title>
-
-    <link rel="stylesheet" href="styles/rafting.css">
+    <link rel="stylesheet" href="/styles/rafting.css">
 </head>
 
 <body>
     <header>
-        <img src="images/logo.jpg" alt="White Water Rafting Company Logo">
-
-        <nav>
+        <img src="https://placehold.co/100x100?text=Logo" alt="White Water Rafting Company Logo"
+          width="100" height="100">
+        <nav aria-label="Main navigation">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="trips.html">Trips</a></li>
-                <li><a href="contact.html" class="active">Contact Us</a></li>
+                <li><a href="contact.html" class="active" aria-current="page">Contact Us</a></li>
             </ul>
         </nav>
     </header>
-
     <main>
         <h1>White Water Rafting Adventures</h1>
-
-        <section class="contact-info">
+        <section class="contact-info" aria-label="Contact details">
             <p>Lagos, Nigeria</p>
             <p>Phone: <a href="tel:+2349077020656">+234 9077020656</a></p>
             <p>Email: <a
                   href="mailto:brightlightmediahub@gmail.com">brightlightmediahub@gmail.com</a></p>
         </section>
-
         <section class="contact-grid">
             <div class="map-container">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253682.62283124574!2d3.119149390925842!3d6.548055099352888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68280c1%3A0xdc9e87a367c3d9cb!2sLagos%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus"
-                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                  title="Map showing Lagos, Nigeria">
-                </iframe>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Lagos%2C+Nigeria"
+                  target="_blank" rel="noopener noreferrer">
+                    <img src="https://placehold.co/600x400?text=Map+of+Lagos,+Nigeria"
+                      alt="Map of Lagos, Nigeria - open in Google Maps" width="600" height="400">
+                </a>
+                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Lagos%2C+Nigeria"
+                      target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
             </div>
-
             <form class="contact-form" action="#" method="post">
                 <div class="form-item">
                     <label for="username">Name</label>
-                    <input type="text" id="username" name="username" required>
+                    <input type="text" id="username" name="username" autocomplete="name" required>
                 </div>
-
                 <div class="form-item">
                     <label for="useremail">Email</label>
-                    <input type="email" id="useremail" name="useremail" required>
+                    <input type="email" id="useremail" name="useremail" autocomplete="email"
+                      required>
                 </div>
-
                 <fieldset class="form-item purpose-group">
                     <legend>Message Purpose</legend>
-
                     <div class="radio-option">
                         <input type="radio" id="purpose-general" name="purpose" value="general"
                           required>
                         <label for="purpose-general">General Inquiry</label>
                     </div>
-
                     <div class="radio-option">
                         <input type="radio" id="purpose-reservation" name="purpose"
                           value="reservation">
                         <label for="purpose-reservation">Reservation Question</label>
                     </div>
-
                     <div class="radio-option">
                         <input type="radio" id="purpose-suggestion" name="purpose"
                           value="suggestion">
                         <label for="purpose-suggestion">Website Suggestion</label>
                     </div>
                 </fieldset>
-
                 <div class="form-item">
                     <label for="message">Message</label>
                     <textarea id="message" name="message" rows="5" required></textarea>
                 </div>
-
                 <div class="checkbox-item">
                     <input type="checkbox" id="subscribe" name="subscribe">
                     <label for="subscribe">Please subscribe me to the monthly newsletter</label>
                 </div>
-
                 <button type="submit" class="submit-btn">Get in Touch</button>
             </form>
         </section>
-
-        <section class="employee-profiles">
-            <h2>We Are Here to Serve You</h2>
-
+        <section class="employee-profiles" aria-labelledby="team-title">
+            <h2 id="team-title">We Are Here to Serve You</h2>
             <div class="employee-grid">
                 <figure>
-                    <img src="images/employee1.jpg"
-                      alt="Portrait of Adaeze Okafor, Lead River Guide">
+                    <img src="https://placehold.co/160x160?text=AO"
+                      alt="Portrait of Adaeze Okafor, Lead River Guide" width="160" height="160">
                     <figcaption>
                         <span>Adaeze Okafor</span>
                         Lead River Guide
                     </figcaption>
                 </figure>
-
                 <figure>
-                    <img src="images/employee2.jpg"
-                      alt="Portrait of Chinedu Balogun, Reservations Manager">
+                    <img src="https://placehold.co/160x160?text=CB"
+                      alt="Portrait of Chinedu Balogun, Reservations Manager" width="160"
+                      height="160">
                     <figcaption>
                         <span>Chinedu Balogun</span>
                         Reservations Manager
                     </figcaption>
                 </figure>
-
                 <figure>
-                    <img src="images/employee3.jpg"
-                      alt="Portrait of Tolu Adebayo, Safety Coordinator">
+                    <img src="https://placehold.co/160x160?text=TA"
+                      alt="Portrait of Tolu Adebayo, Safety Coordinator" width="160" height="160">
                     <figcaption>
                         <span>Tolu Adebayo</span>
                         Safety Coordinator
@@ -125,19 +112,18 @@
             </div>
         </section>
     </main>
-
     <footer>
         <p>&copy; 2026 White Water Rafting Adventures</p>
-
-        <nav class="socialmedia">
-            <a href="https://facebook.com">
-                <img src="images/facebook.jpg" alt="Facebook">
+        <nav class="socialmedia" aria-label="Social media">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                <img src="https://placehold.co/35x35?text=f" alt="Facebook" width="35" height="35">
             </a>
-            <a href="https://instagram.com">
-                <img src="images/instagram.jpg" alt="Instagram">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                <img src="https://placehold.co/35x35?text=ig" alt="Instagram" width="35"
+                  height="35">
             </a>
-            <a href="https://youtube.com">
-                <img src="images/youtube.jpg" alt="YouTube">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+                <img src="https://placehold.co/35x35?text=yt" alt="YouTube" width="35" height="35">
             </a>
         </nav>
     </footer>
